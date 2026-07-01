@@ -28,6 +28,7 @@ public class ProjectGroup {
     private Project project; // The project assigned to this group
 
     @OneToMany(mappedBy = "group")
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties("group")
     private List<Student> members; // Students belonging to this group
 
     @Column(nullable = false)

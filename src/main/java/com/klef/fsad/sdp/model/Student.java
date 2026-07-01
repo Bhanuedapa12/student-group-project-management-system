@@ -35,7 +35,7 @@ public class Student {
     private String department;
 
     @Column(nullable = false)
-    private int year;
+    private Integer year;
 
     @Column(nullable = false)
     private String section;
@@ -48,7 +48,7 @@ public class Student {
 
     @ManyToOne
     @JoinColumn(name = "group_id")
-    @JsonIgnore
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties("members")
     private ProjectGroup group; // Group that the student belongs to
 
     // Default Constructor
@@ -56,7 +56,7 @@ public class Student {
     }
 
     // Parameterized Constructor
-    public Student(Long id, String name, String username, String email, String password, String contact, String department, int year, String section, String role, String accountStatus, ProjectGroup group) {
+    public Student(Long id, String name, String username, String email, String password, String contact, String department, Integer year, String section, String role, String accountStatus, ProjectGroup group) {
         this.id = id;
         this.name = name;
         this.username = username;
@@ -128,11 +128,11 @@ public class Student {
         this.department = department;
     }
 
-    public int getYear() {
+    public Integer getYear() {
         return year;
     }
 
-    public void setYear(int year) {
+    public void setYear(Integer year) {
         this.year = year;
     }
 

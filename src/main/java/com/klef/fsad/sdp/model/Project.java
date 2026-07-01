@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
@@ -33,6 +34,10 @@ public class Project {
     @ManyToOne
     @JoinColumn(name = "created_by", nullable = false)
     private Admin createdBy; // Teacher who created the project
+
+    @OneToMany(mappedBy = "project", cascade = jakarta.persistence.CascadeType.ALL, fetch = jakarta.persistence.FetchType.EAGER)
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties("project")
+    private java.util.List<Milestone> milestones;
 
     // Default Constructor
     public Project() {
@@ -95,5 +100,13 @@ public class Project {
 
     public void setCreatedBy(Admin createdBy) {
         this.createdBy = createdBy;
+    }
+
+    public java.util.List<Milestone> getMilestones() {
+        return milestones;
+    }
+
+    public void setMilestones(java.util.List<Milestone> milestones) {
+        this.milestones = milestones;
     }
 }
